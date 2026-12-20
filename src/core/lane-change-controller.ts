@@ -78,8 +78,7 @@ export class LaneChangeController {
         if (gap < 1.5) return 'danger';
         const requiredGap = (4 + this.vehicle.speed * 0.45) * relax;
         if (gap < requiredGap) {
-          if (other.speed >= this.vehicle.speed + 1)
-            result = 'hold'; // 前方だが自車より速い → 待機
+          if (other.speed >= this.vehicle.speed + 1) result = 'hold'; // 前方だが自車より速い → 待機
           else return 'danger';
         }
       } else {
@@ -89,8 +88,7 @@ export class LaneChangeController {
         const relativeSpeed = other.speed - this.vehicle.speed;
         const requiredGap = (4 + Math.max(0, relativeSpeed) * 2.2 + other.speed * 0.22) * relax;
         if (gap < requiredGap) {
-          if (relativeSpeed <= -1)
-            result = 'hold'; // 後方だが自車より遅い → 待機
+          if (relativeSpeed <= -1) result = 'hold'; // 後方だが自車より遅い → 待機
           else return 'danger';
         }
       }

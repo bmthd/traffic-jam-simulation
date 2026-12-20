@@ -4,7 +4,7 @@
    ジオメトリ(ブループリント)」を一度だけ作ってキャッシュし、1台あたりの
    メッシュ数を約1/3に抑える(見た目は結合前と同一)。 */
 import * as THREE from 'three';
-import { BufferGeometryUtils } from 'three/examples/jsm/utils/BufferGeometryUtils';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { CONST, TYPES, clamp } from '../core';
 import type { Vehicle, VehicleTypeName, World } from '../core';
 import { camera, scene } from './scene';
@@ -439,7 +439,7 @@ function buildBlueprint(typeName: VehicleTypeName): Blueprint {
 
   const parts: Blueprint['parts'] = {};
   for (const slot of Object.keys(slotGeometries) as PartSlot[]) {
-    parts[slot] = BufferGeometryUtils.mergeBufferGeometries(slotGeometries[slot]!);
+    parts[slot] = mergeGeometries(slotGeometries[slot]!)!;
   }
   return { parts, lightY };
 }

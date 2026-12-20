@@ -2899,9 +2899,8 @@ describe('前方縦列予約 transaction (Issue #48)', () => {
     const world = mirroredDependencyWorld();
     world.admitWaiting();
     const transaction = world.evaluateTick(world.captureSnapshot(), TIME_STEP);
-    const ramps = (['L', 'R'] as const).map(
-      (section) =>
-        world.vehicles.find((vehicle) => vehicle.section === section && vehicle.lane === 3)!,
+    const ramps = (['L', 'R'] as const).map((section) =>
+      world.vehicles.find((vehicle) => vehicle.section === section && vehicle.lane === 3)!,
     );
 
     expect(normalizeClosure(ramps[0])).toEqual(normalizeClosure(ramps[1]));
